@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>shuk@paradox:~$</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="curtain" aria-hidden="true"></div>
+
+    <div class="gate" id="gate" role="button" tabindex="0" aria-label="Click to continue">
+      <span>click to continue</span>
+    </div>
+
+    <a class="back" href="../../index.html#members">&larr; Back</a>
+
+    <canvas class="ascii" id="ascii" aria-hidden="true"></canvas>
+
+    <div class="card" id="card">
+      <div class="cover" id="cover"></div>
+      <div class="shade" id="shade"></div>
+
+      <div class="player" id="player">
+        <button class="pp" id="pp" type="button" aria-label="Play / pause"></button>
+        <div class="pl-main">
+          <div class="pl-top">
+            <span class="pl-title" id="plTitle">music</span
+            ><span class="pl-time" id="plTime">0:00 / 0:00</span>
+          </div>
+          <div class="pl-bar" id="plBar" role="slider" aria-label="Seek" tabindex="0">
+            <i id="plFill"></i>
+          </div>
+        </div>
+        <div class="pl-vol">
+          <button class="pl-mute" id="plMute" type="button" aria-label="Mute / unmute"></button>
+          <input
+            class="pl-range"
+            id="plRange"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.6"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+      <div class="tags" id="tags">
+        <div class="views" id="views" hidden>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" /></svg
+          ><span id="viewN">0</span>
+        </div>
+        <span class="tag bl">3117</span>
+        <div class="status">
+          <i class="sdot offline" id="sdot"></i><span id="stext">offline</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="down" id="down" aria-hidden="true">
+      <span>scroll down</span>
+      <svg
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </div>
+
+    <main class="layout" id="layout">
+      <section class="profile" id="profile">
+        <div class="avatar-wrap">
+          <div class="avatar" data-avatar><span>S</span></div>
+          <i class="dot offline" data-dot></i>
+          <span class="bubble" id="bubble"></span>
+        </div>
+        <div class="who">
+          <div class="name" data-name>SOLACE</div>
+          <div class="handle" data-handle>@shukwrld</div>
+          <div class="activity" id="activity"></div>
+        </div>
+      </section>
+      <div class="slot" id="slot" aria-hidden="true"></div>
+    </main>
+
+    <section class="about" id="about">
+      <div class="glass">
+        <div class="a-head">
+          <div class="avatar-wrap sm">
+            <div class="avatar" data-avatar><span>S</span></div>
+            <i class="dot offline" data-dot></i>
+          </div>
+          <div>
+            <div class="a-name" data-name>SOLACE</div>
+            <div class="a-handle" data-handle>@shukwrld</div>
+          </div>
+        </div>
+        <div class="a-desc" id="aDesc"></div>
+        <div class="a-line"></div>
+        <div class="socials" id="socials"></div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
