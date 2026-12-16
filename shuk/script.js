@@ -62,6 +62,19 @@ const STATUS_LABEL = {
     v.setAttribute("playsinline", "");
     v.setAttribute("loop", "");
     cover.appendChild(v);
+    let last = -1;
+    let stuck = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      stuck = v.currentTime === last ? stuck + 1 : 0;
+      last = v.currentTime;
+      if (!stuck) return;
+      if (stuck >= 5) {
+        stuck = 0;
+        v.load();
+      }
+      v.play().catch(() => {});
+    }, 2000);
     const replay = () => {
       v.currentTime = 0;
       const r = v.play();
