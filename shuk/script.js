@@ -51,48 +51,74 @@ const STATUS_LABEL = {
 
 (function () {
   const cover = $("cover");
-  if (isVideo(MEMBER.banner)) {
-    const v = document.createElement("video");
-    v.src = MEMBER.banner;
-    v.muted = true;
-    v.loop = true;
-    v.autoplay = true;
-    v.playsInline = true;
-    v.setAttribute("muted", "");
-    v.setAttribute("playsinline", "");
-    v.setAttribute("loop", "");
-    cover.appendChild(v);
-    let last = -1;
-    let stuck = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      stuck = v.currentTime === last ? stuck + 1 : 0;
-      last = v.currentTime;
-      if (!stuck) return;
-      if (stuck >= 5) {
-        stuck = 0;
-        v.load();
-      }
-      v.play().catch(() => {});
-    }, 2000);
-    const replay = () => {
-      v.currentTime = 0;
-      const r = v.play();
-      if (r && r.catch) r.catch(() => {});
-    };
-    v.addEventListener("ended", replay);
-    v.addEventListener("pause", () => {
-      if (!v.ended && !document.hidden) {
-        const r = v.play();
-        if (r && r.catch) r.catch(() => {});
-      }
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && v.paused) replay();
-    });
+  if (!isVideo(MEMBER.banner)) {
+    cover.style.backgroundImage = `url("${MEMBER.banner}")`;
+    return;
+  }
+  const v = document.createElement("video");
+  v.muted = true;
+  v.loop = true;
+  v.autoplay = true;
+  v.playsInline = true;
+  v.preload = "auto";
+  v.setAttribute("muted", "");
+  v.setAttribute("playsinline", "");
+  v.src = MEMBER.banner;
+  cover.appendChild(v);
+
+  const play = () => {
     const p = v.play();
     if (p && p.catch) p.catch(() => {});
-  } else cover.style.backgroundImage = `url("${MEMBER.banner}")`;
+  };
+  const restart = () => {
+    v.currentTime = 0;
+    play();
+  };
+
+  // jump back just before the end, so it never reaches the last frame
+  (function watchEnd() {
+    if (v.duration && v.currentTime >= v.duration - 0.15) restart();
+    requestAnimationFrame(watchEnd);
+  })();
+
+  v.addEventListener("ended", restart);
+
+  // if the picture has not moved for 2 seconds, wake it up
+  let lastTime = -1,
+    stuck = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    if (v.currentTime !== lastTime) {
+      lastTime = v.currentTime;
+      stuck = 0;
+      return;
+    }
+    stuck++;
+    if (stuck === 2) restart();
+    else if (stuck >= 6) {
+      stuck = 0;
+      v.load();
+      play();
+    }
+  }, 1000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) play();
+  });
+
+  // download the whole video once and loop it from memory
+  fetch(MEMBER.banner)
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.blob();
+    })
+    .then((b) => {
+      v.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" }));
+      play();
+    })
+    .catch(() => {});
+
+  play();
 })();
 
 const ICONS = {
