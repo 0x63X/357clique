@@ -282,7 +282,7 @@
     void inf.offsetWidth;
     inf.classList.add("sw");
     lib.n.textContent = m.h;
-    lib.play.href = m.h.toLowerCase() + "/";
+    lib.play.href = "/" + m.h.toLowerCase();
     bio(m.b || "357clique member.");
     lib.meta.textContent =
       m.r + (m.l.length ? " · " + m.l.length + (m.l.length > 1 ? " links" : " link") : "");
