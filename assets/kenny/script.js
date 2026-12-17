@@ -4,7 +4,7 @@ const MEMBER = {
   fallbackName: "KENNY",
   fallbackHandle: "newmiu.ent",
   banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/kenny/IMG_0139.gif",
-  bio: ["live", "laugh", "mind your busines"],
+  bio: ["live, laugh, mind your busines.", "live, laugh, mind your busines."],
   musicTitle: "No Idea - Don Toliver",
   music: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/kenny/No%20Idea.mp3",
   socials: [
