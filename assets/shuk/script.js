@@ -3,7 +3,7 @@ const MEMBER = {
   viewKey: "shuk",
   fallbackName: "SOLACE",
   fallbackHandle: "shukwrld",
-  banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/shuk/shuk.mp4",
+  banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/shuk/shuk.gif",
   bio: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
   musicTitle: "Gat Putch - Halik Sobrang Diin PT.3",
   music: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/shuk/shuk.mp3",
