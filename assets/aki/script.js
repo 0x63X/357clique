@@ -4,7 +4,7 @@ const MEMBER = {
   fallbackName: "CUPID",
   fallbackHandle: "pxshingp",
   banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/aki/aki.gif",
-  bio: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
+  bio: ["aint no weak shit", "doobie sa clique ko lang umiikot"],
   musicTitle: "Buensa - GUSTO ft.BBK,Nera ",
   music: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/aki/aki.mp3",
   socials: [
