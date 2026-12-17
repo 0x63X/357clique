@@ -734,7 +734,7 @@
 })();
 
 (function () {
-  var CID = "YOUR_DISCORD_CLIENT_ID";
+  var CID = "1582342880079519887";
   var me = document.getElementById("me"),
     acct = document.getElementById("acct"),
     who = document.getElementById("who"),
