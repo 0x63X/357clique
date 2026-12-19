@@ -1096,7 +1096,7 @@ body {
 .bubble {
   top: auto;
   right: auto;
-  bottom: calc(100% + 18px);
+  bottom: calc(100% + 8px);
   left: 6px;
   width: max-content;
   max-width: min(220px, 60vw);
@@ -1177,4 +1177,8 @@ body {
     aspect-ratio: 16 / 11;
     max-height: 50svh;
   }
+}
+
+.profile.wrap2 .bubble {
+  bottom: calc(100% + 20px);
 }
