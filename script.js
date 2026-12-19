@@ -24,49 +24,6 @@
 })();
 
 (function () {
-  var OUT = "https://www.google.com";
-  function bye() {
-    location.replace(OUT);
-  }
-  addEventListener(
-    "contextmenu",
-    function (e) {
-      e.preventDefault();
-    },
-    true,
-  );
-  addEventListener(
-    "keydown",
-    function (e) {
-      var k = (e.key || "").toLowerCase();
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && "ijc".indexOf(k) > -1) ||
-        (e.metaKey && e.altKey && "ijc".indexOf(k) > -1) ||
-        (e.ctrlKey && (k === "u" || k === "s")) ||
-        (e.metaKey && k === "u")
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    },
-    true,
-  );
-  var probe = new Image();
-  Object.defineProperty(probe, "id", {
-    get: function () {
-      bye();
-    },
-  });
-  setInterval(function () {
-    if (innerWidth < 900 && innerHeight < 900 && matchMedia("(hover:none)").matches) return;
-    if (outerWidth - innerWidth > 200 || outerHeight - innerHeight > 250) bye();
-    console.log(probe);
-    console.clear();
-  }, 1e3);
-})();
-
-(function () {
   var BACK = location.hash === "#members";
   var M = [
     {
