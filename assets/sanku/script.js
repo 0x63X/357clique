@@ -5,7 +5,7 @@ const MEMBER = {
   fallbackHandle: "dwqlzleqwxz_uwdjnz",
   banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/sanku/sanku.gif",
   bio: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
-  musicTitle: "COSTA CASHMAN - BEAN",
+  musicTitle: "Gat Putch - Halik Sobrang Diin PT.3",
   music: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/sanku/sanku.mp3",
   socials: [
   ],
@@ -257,6 +257,20 @@ function setActs(items) {
   actsTimer = setInterval(tick, 1000);
 }
 
+function fitName() {
+  all(".profile .name").forEach((el) => {
+    el.style.fontSize = "";
+    const box = el.parentElement;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    let n = 0;
+    while (n++ < 30 && fs > 16 && (el.scrollWidth > box.clientWidth + 1 || el.scrollHeight > fs * 2.4)) {
+      fs -= 2;
+      el.style.fontSize = fs + "px";
+    }
+  });
+}
+addEventListener("resize", fitName);
+
 function render(d) {
   if (!d) return;
   const status = d.discord_status || "offline";
@@ -290,11 +304,12 @@ function render(d) {
   const custom = acts.find((a) => a.type === 4);
   const other = acts.find((a) => a.type !== 4);
   const b = $("bubble");
-  if (custom && (custom.state || (custom.emoji && !custom.emoji.id))) {
-    b.textContent =
-      (custom.emoji && !custom.emoji.id ? custom.emoji.name + " " : "") + (custom.state || "");
-    b.classList.add("show");
-  } else b.classList.remove("show");
+  const hasCustom = custom && (custom.state || (custom.emoji && !custom.emoji.id));
+  b.textContent = hasCustom
+    ? (custom.emoji && !custom.emoji.id ? custom.emoji.name + " " : "") + (custom.state || "")
+    : STATUS_LABEL[status] || status;
+  b.classList.add("show");
+  fitName();
   const lines = [];
   if (custom && (custom.state || (custom.emoji && !custom.emoji.id)))
     lines.push({

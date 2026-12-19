@@ -128,8 +128,14 @@ body.in .layout {
   display: flex;
   align-items: center;
   gap: 14px;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 38%;
   will-change: transform, opacity;
+}
+.who {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 .slot {
   flex: 1;
@@ -202,7 +208,7 @@ body.in .layout {
   position: absolute;
   top: -12px;
   right: -16px;
-  max-width: 160px;
+  max-width: 170px;
   z-index: 3;
   display: none;
   background: #fff;
@@ -211,9 +217,8 @@ body.in .layout {
   line-height: 1.2;
   padding: 5px 9px;
   border-radius: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .bubble.show {
   display: block;
@@ -1059,5 +1064,29 @@ body {
 @media (max-width: 560px) {
   .acts {
     grid-template-columns: 1fr;
+  }
+}
+
+/* long-name / status fixes */
+.name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  line-height: 1.1;
+}
+.handle,
+.activity {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.slot {
+  min-width: 0;
+}
+@media (max-width: 860px) {
+  .profile {
+    max-width: 100%;
   }
 }
