@@ -1090,3 +1090,91 @@ body {
     max-width: 100%;
   }
 }
+
+
+/* ---- bubble above avatar (never covers it) ---- */
+.bubble {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 18px);
+  left: 6px;
+  width: max-content;
+  max-width: min(220px, 60vw);
+  font-size: 11px;
+  line-height: 1.25;
+  padding: 6px 11px;
+  border-radius: 14px 14px 14px 4px;
+  display: none;
+  overflow: hidden;
+  display: none;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+.bubble.show {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---- phone / tablet ---- */
+@media (max-width: 860px) {
+  .layout {
+    justify-content: center;
+    gap: 22px;
+    padding: 76px 18px 84px;
+  }
+  .profile {
+    align-self: stretch;
+    max-width: 100%;
+    gap: 14px;
+    padding-top: 44px;
+  }
+  .avatar-wrap {
+    width: 68px;
+    height: 68px;
+    flex: none;
+  }
+  .name {
+    font-size: clamp(1.35rem, 7.2vw, 2rem);
+    letter-spacing: 0;
+  }
+  .handle {
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .slot {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 54vh;
+    max-height: 54svh;
+  }
+  .player {
+    bottom: 64px;
+    padding: 10px 12px;
+  }
+  .pl-title {
+    font-size: 12px;
+  }
+  .tags {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px), (max-height: 640px) {
+  .slot {
+    max-height: 46svh;
+  }
+  .avatar-wrap {
+    width: 58px;
+    height: 58px;
+  }
+  .layout {
+    padding-top: 68px;
+    gap: 16px;
+  }
+}
+@media (min-width: 560px) and (max-width: 860px) {
+  .slot {
+    aspect-ratio: 16 / 11;
+    max-height: 50svh;
+  }
+}
