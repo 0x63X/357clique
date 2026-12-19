@@ -174,6 +174,85 @@ function setFavicon(u) {
   img.src = url;
 }
 
+const VERBS = { 0: "Playing", 1: "Streaming", 2: "Listening", 3: "Watching", 5: "Competing" };
+
+function actImg(a) {
+  const x = a.assets && (a.assets.large_image || a.assets.small_image);
+  if (!x) return "";
+  if (x.indexOf("mp:external/") === 0) return "https://media.discordapp.net/external/" + x.slice(12);
+  if (x.indexOf("mp:") === 0) return "https://media.discordapp.net/" + x.slice(3);
+  if (x.indexOf("spotify:") === 0) return "https://i.scdn.co/image/" + x.slice(8);
+  if (a.application_id)
+    return "https://cdn.discordapp.com/app-assets/" + a.application_id + "/" + x + ".png?size=128";
+  return "";
+}
+
+const fmtT = (ms) => {
+  let s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  s -= h * 3600;
+  const m = Math.floor(s / 60);
+  s -= m * 60;
+  const p = (n) => String(n).padStart(2, "0");
+  return h ? h + ":" + p(m) + ":" + p(s) : m + ":" + p(s);
+};
+
+let actsKey = "",
+  actsTimer = 0;
+
+function setActs(items) {
+  const box = $("acts"),
+    ln = $("actsLine");
+  items = items.slice(0, 6);
+  const key = JSON.stringify(items);
+  if (key === actsKey) return;
+  actsKey = key;
+  clearInterval(actsTimer);
+  box.innerHTML = "";
+  box.hidden = ln.hidden = !items.length;
+  items.forEach((it) => {
+    const c = document.createElement("div");
+    c.className = "act";
+    const ic = document.createElement("div");
+    ic.className = "act-ic";
+    const letter = (it.icon || "?").trim().charAt(0).toUpperCase();
+    ic.textContent = letter;
+    if (it.img) {
+      const im = new Image();
+      im.alt = "";
+      im.draggable = false;
+      im.onload = () => {
+        ic.textContent = "";
+        ic.appendChild(im);
+      };
+      im.src = it.img;
+    }
+    const body = document.createElement("div");
+    body.className = "act-b";
+    body.innerHTML =
+      '<div class="act-l">' + esc(it.label) + '</div><div class="act-t">' + esc(it.title) + "</div>" +
+      it.sub.map((x) => '<div class="act-s">' + esc(x) + "</div>").join("");
+    c.appendChild(ic);
+    c.appendChild(body);
+    if (it.start) {
+      const t = document.createElement("div");
+      t.className = "act-time";
+      t.dataset.s = it.start;
+      if (it.end) t.dataset.e = it.end;
+      c.appendChild(t);
+    }
+    box.appendChild(c);
+  });
+  const tick = () =>
+    box.querySelectorAll(".act-time").forEach((t) => {
+      let d = Date.now() - +t.dataset.s;
+      if (t.dataset.e) d = Math.min(d, +t.dataset.e - +t.dataset.s);
+      t.textContent = fmtT(d);
+    });
+  tick();
+  actsTimer = setInterval(tick, 1000);
+}
+
 function render(d) {
   if (!d) return;
   const status = d.discord_status || "offline";
@@ -218,28 +297,33 @@ function render(d) {
       t: (custom.emoji && !custom.emoji.id ? custom.emoji.name + " " : "") + (custom.state || ""),
       k: "custom",
     });
-  if (d.listening_to_spotify && d.spotify)
-    lines.push({
-      l: "Listening to Spotify",
-      t: d.spotify.song + " — " + d.spotify.artist,
+  const items = [];
+  if (d.listening_to_spotify && d.spotify) {
+    const sp = d.spotify;
+    items.push({
+      label: "Listening",
+      title: sp.song,
+      sub: [sp.artist, sp.album].filter(Boolean),
+      img: sp.album_art_url || "",
+      start: sp.timestamps && sp.timestamps.start,
+      end: sp.timestamps && sp.timestamps.end,
+      icon: "S",
     });
+  }
   acts
     .filter((a) => a.type !== 4 && !(d.listening_to_spotify && a.name === "Spotify"))
     .forEach((a) => {
-      const verb =
-        {
-          0: "Playing",
-          1: "Streaming",
-          2: "Listening to",
-          3: "Watching",
-          5: "Competing in",
-        }[a.type] || "";
-      lines.push({
-        l: verb ? verb + " " + a.name : a.name,
-        t: [a.details, a.state].filter(Boolean).join(" · ") || a.name,
+      items.push({
+        label: VERBS[a.type] || "Activity",
+        title: a.name,
+        sub: [a.details, a.state].filter(Boolean),
+        img: actImg(a),
+        start: a.timestamps && a.timestamps.start,
+        icon: a.name,
       });
     });
   setDesc(lines);
+  setActs(items);
   let line = "";
   if (d.listening_to_spotify && d.spotify) line = `♪ ${d.spotify.song} — ${d.spotify.artist}`;
   else if (other) line = other.name + (other.details ? ` · ${other.details}` : "");

@@ -975,3 +975,89 @@ body {
 .views svg {
   filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
 }
+
+/* activity cards */
+.acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  font-family: var(--mono);
+}
+.acts[hidden],
+.a-line[hidden] {
+  display: none;
+}
+.acts > .act:only-child {
+  grid-column: 1 / -1;
+}
+.act {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.act-ic {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #1a1a1a;
+  color: #fff;
+  font: 700 1.1rem var(--mono);
+}
+.act-ic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.act-b {
+  flex: 1;
+  min-width: 0;
+}
+.act-l {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+.act-t {
+  margin-top: 2px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.act-s {
+  font-size: 0.78rem;
+  color: #9a9a9a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.act-time {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #8a8a8a;
+}
+@media (max-width: 560px) {
+  .acts {
+    grid-template-columns: 1fr;
+  }
+}

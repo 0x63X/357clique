@@ -70,14 +70,14 @@
   var BACK = location.hash === "#members";
   var M = [
     {
-      h: "SHUK",
+      h: "YUNO",
       d: "1539423740985872484",
       r: "hiding sa secret lab kasama si mommy",
       b: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
       l: [],
     },
     {
-      h: "KENNY",
+      h: "KREDENS",
       d: "1345898702077825162",
       r: "3117",
       b: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
@@ -185,6 +185,9 @@
     } else {
       lib.pfp.classList.remove("on");
     }
+    var txt = (d && d.cs) || "";
+    lib.meta.textContent = txt;
+    lib.meta.hidden = !lib.meta.textContent;
     if (d && d.st) {
       lib.st.textContent = d.st === "dnd" ? "do not disturb" : d.st;
       lib.st.style.setProperty("--s", SC[d.st] || SC.offline);
@@ -202,9 +205,15 @@
       })
       .then(function (j) {
         if (j && j.success) {
+          var cs = (j.data.activities || []).filter(function (a) {
+            return a.type === 4;
+          })[0];
           LY[i] = {
             img: av(j.data.discord_user),
             st: j.data.discord_status,
+            cs: cs
+              ? ((cs.emoji && !cs.emoji.id ? cs.emoji.name + " " : "") + (cs.state || "")).trim()
+              : "",
           };
           var t = lib.strip.children[i],
             u = LY[i].img;
@@ -284,8 +293,7 @@
     lib.n.textContent = m.h;
     lib.play.href = "/" + m.h.toLowerCase();
     bio(m.b || "357clique member.");
-    lib.meta.textContent =
-      m.r + (m.l.length ? " · " + m.l.length + (m.l.length > 1 ? " links" : " link") : "");
+    lib.meta.textContent = "";
     if (m.l.length) {
       lib.btn.href = m.l[0][1];
       lib.btn.textContent = "Visit";
