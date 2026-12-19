@@ -5,7 +5,7 @@ const MEMBER = {
   fallbackHandle: "dwqlzleqwxz_uwdjnz",
   banner: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/sanku/sanku.gif",
   bio: ["sudo -u nobody whoami", "sudo ctrl --everything", "ping -c 1 357clique"],
-  musicTitle: "Gat Putch - Halik Sobrang Diin PT.3",
+  musicTitle: "COSTA CASHMAN - BEAN",
   music: "https://file.garden/auLtjIQv-uq0Ef2-/357clique/member/sanku/sanku.mp3",
   socials: [
   ],
