@@ -2,9 +2,6 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <script>
-      if (location.hash === "#members") document.documentElement.classList.add("back");
-    </script>
     <title>357clique</title>
     <link rel="icon" href="https://file.garden/auLtjIQv-uq0Ef2-/357clique/logo/357.png">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,7 +10,6 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="/protect.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="357clique" />
     <meta property="og:url" content="https://357clique.xyz/" />
@@ -22,106 +18,7 @@
     <meta property="og:image" content="https://file.garden/auLtjIQv-uq0Ef2-/357clique/logo/357.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
+      <script src="/load.js" data-src="/app.js"></script>
   </head>
-  <body data-page="home">
-    <div id="curtain" aria-hidden="true"></div>
-    <div id="intro" aria-hidden="true">
-      <div class="mark">
-        <svg viewBox="0 0 1774 887" preserveAspectRatio="xMidYMid meet">
-          <path
-            class="ol o1"
-            pathLength="1"
-            d="M220 582 L226 601 L237 613 L253 623 L286 631 L303 645 L320 668 L343 690 L373 704 L409 711 L439 712 L478 708 L596 675 L633 673 L654 678 L681 677 L715 668 L729 678 L740 691 L753 701 L777 713 L817 721 L851 720 L897 709 L976 671 L1001 662 L1026 658 L1054 662 L1079 670 L1089 670 L1121 663 L1128 671 L1129 680 L1137 696 L1152 715 L1171 727 L1194 734 L1221 735 L1243 731 L1264 724 L1304 705 L1321 700 L1347 700 L1367 708 L1392 707 L1406 701 L1423 685 L1434 668 L1440 653 L1442 624 L1433 553 L1437 515 L1446 489 L1461 465 L1475 452 L1489 445 L1519 451 L1526 448 L1540 433 L1551 405 L1559 357 L1567 342 L1579 331 L1585 320 L1585 297 L1579 262 L1566 233 L1545 211 L1519 197 L1482 192 L1443 194 L1399 204 L1341 222 L1292 230 L1254 229 L1181 209 L1144 212 L1120 198 L1086 186 L1043 187 L1000 199 L987 206 L936 224 L901 231 L856 228 L785 204 L758 201 L735 204 L711 217 L693 233 L680 235 L627 207 L590 194 L563 188 L498 184 L446 190 L407 200 L375 214 L344 231 L324 246 L301 268 L286 291 L278 317 L277 333 L279 343 L286 360 L300 375 L322 387 L347 392 L371 389 L400 379 L442 350 L468 336 L489 332 L511 332 L534 341 L539 348 L540 359 L537 366 L524 379 L513 384 L453 391 L434 397 L414 411 L406 425 L404 441 L410 455 L416 461 L434 470 L455 471 L469 467 L506 465 L523 468 L541 475 L555 486 L561 500 L554 521 L542 531 L519 540 L503 543 L470 540 L441 527 L400 488 L379 475 L354 468 L321 467 L292 476 L277 484 L245 511 L223 545 L219 568Z"
-          /></svg
-        ><img class="logo357" src="https://file.garden/auLtjIQv-uq0Ef2-/357clique/logo/357.png" alt="357" />
-      </div>
-      <div class="go">
-        <span class="st">● scanning identity</span><span class="vf">357clique // verified</span
-        ><b>Click to continue</b>
-      </div>
-    </div>
-    <div class="amb" aria-hidden="true"><canvas id="ascii"></canvas></div>
-    <header>
-      <nav aria-label="Main"><a href="#home" class="on">Home</a><a href="#members">PROFILES</a></nav>
-      <div class="sys">
-        <span id="clock"></span
-        ><button class="me" id="me" aria-label="Account menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
-          </svg>
-        </button>
-        <div class="acct" id="acct">
-          <div class="who" id="who"></div>
-          <button class="out" id="logout">Logout</button>
-        </div>
-      </div>
-    </header>
-    <main>
-      <div class="hero" id="home">
-        <div class="feat" id="feat">
-          <div class="disc" id="disc" aria-hidden="true"><div class="label">357</div></div>
-          <div class="mono">♪ now playing · 357clique</div>
-          <h1>Song Title</h1>
-          <div class="artist">Artist Name</div>
-          <div class="player">
-            <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
-            <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
-          </div>
-          <div class="ctrl">
-            <button id="prv" aria-label="Previous">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 5h2v14H6zM20 5v14L9 12z" />
-              </svg></button
-            ><button class="play" id="play" aria-label="Pause"></button
-            ><button id="nxt" aria-label="Next">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 5h2v14h-2zM4 5v14l11-7z" />
-              </svg>
-            </button>
-            <div class="vol">
-              <button id="mute" aria-label="Mute"></button
-              ><input
-                type="range"
-                id="vol"
-                min="0"
-                max="1"
-                step="0.01"
-                value="1"
-                aria-label="Volume"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sec" id="members">
-        <div class="lib" id="lib">
-          <div class="pfp" id="m-pfp" aria-hidden="true"></div>
-          <div class="info">
-            <h2 id="m-name"></h2>
-            <p id="m-bio"></p>
-            <div class="row">
-              <a class="btn pri play" id="m-play" href="#"
-                ><svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M8 5v14l11-7z" /></svg
-                ><span>Play</span></a
-              ><a class="btn pri" id="m-btn" target="_blank" rel="noopener">Visit</a
-              ><span id="m-meta"></span><span id="m-st"></span>
-            </div>
-          </div>
-          <div class="strip" id="r2"></div>
-        </div>
-      </div>
-    </main>
-    <footer><span>© 357clique</span><span>alliyah@357clique:~$ -u 0x63X</span></footer>
-
-    <script src="/load.js" data-src="/script.js"></script>
-  </body>
+  <body data-page="home"></body>
 </html>
